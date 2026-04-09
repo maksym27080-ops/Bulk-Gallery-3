@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bulk Gallery #3</title> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@800&family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: #0f0f0f; 
+            color: #fff; 
+            margin: 0; 
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative; /* Додано для позиціонування напису */
+        }
+
+        /* ТЕПЕР ВІН СТОЇТЬ НА МІСЦІ І НЕ ЙДЕ ЗА СКРОЛОМ */
+        .by-mason {
+            position: absolute; /* Прив'язка до сторінки, а не до екрана */
+            top: 230px; 
+            left: 40px;
+            font-family: 'Syncopate', sans-serif;
+            font-weight: 400;
+            font-size: 0.8rem; 
+            color: rgba(255, 255, 255, 0.4); 
+            text-transform: uppercase;
+            letter-spacing: 5px; 
+            z-index: 100;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: block;
+        }
+
+        .by-mason span {
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .by-mason:hover {
+            color: #fff;
+            transform: translateX(8px);
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+        }
+
+        /* ГОЛОВНИЙ ЗАГОЛОВОК */
+        .header-container {
+            margin-top: 80px;
+            margin-bottom: 90px;
+            display: flex;
+            align-items: center;
+            gap: 25px; 
+        }
+
+        .logo-wrapper {
+            background: #1e1e1e;
+            padding: 14px;
+            border-radius: 22px;
+            border: 2px solid #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-wrapper img {
+            width: 45px;
+            height: 45px;
+            object-fit: contain;
+        }
+
+        h1 { 
+            font-size: 4rem;
+            margin: 0;
+            letter-spacing: -3px;
+            font-weight: 800;
+            line-height: 1;
+            background: linear-gradient(to bottom, #fff, #666);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* ГАЛЕРЕЯ */
+        .gallery-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            width: 100%;
+            max-width: 1600px;
+        }
+
+        .gallery-item {
+            background: #1a1a1a;
+            padding: 12px;
+            border-radius: 28px;
+            border: 1px solid #2a2a2a;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            cursor: pointer;
+            flex: 0 0 calc(25% - 20px); 
+            box-sizing: border-box;
+        }
+
+        .gallery-item.has-link:hover {
+            border-color: #1DA1F2; 
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-12px);
+            background: #222;
+        }
+
+        .gallery-item img { 
+            display: block;
+            width: 100%;
+            height: 205px;
+            object-fit: cover;
+            border-radius: 18px;
+        }
+
+        #lightbox {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.98);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #lightbox img { max-width: 92%; max-height: 92%; border-radius: 12px; }
+
+        @media (max-width: 850px) { 
+            h1 { font-size: 2.8rem; }
+            .by-mason { position: static; margin-bottom: 20px; } /* На мобільних просто зверху */
+        }
+    </style>
+</head>
+<body>
+
+    <a href="https://x.com/The_MasonX" target="_blank" class="by-mason">| by <span>mason</span></a>
+
+    <div class="header-container">
+        <div class="logo-wrapper">
+            <img src="logo.png" alt="Logo" onerror="this.parentElement.style.display='none'">
+        </div>
+        <h1>Bulk Gallery #3</h1>
+    </div>
+
+    <div class="gallery-container" id="gallery"></div>
+
+    <div id="lightbox" onclick="this.style.display='none'">
+        <img id="lightbox-img" src="">
+    </div>
+
+    <script>
+        const gallery = document.getElementById('gallery');
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+
+        // Твої посилання...
+        const twitterLinks = {
+            "1": "https://x.com/badjonone/status/2041980848858079387",
+            "2": "https://x.com/preshynode/status/2041189082726830273",
+            "3": "https://x.com/minmillykw/status/2018711373052617143?s=46",
+            "4": "https://x.com/i/status/2041629833096986915",
+            "5": "https://x.com/ZaYaC011/status/1989121055735365853",
+            "6": "https://x.com/ZaYaC011/status/1993815586791674213",
+            "7": "https://x.com/ZaYaC011/status/1998176851152544171",
+            "8": "https://x.com/ZaYaC011/status/2018430380676628896",
+            "9": "https://x.com/i/status/2040486949291491642",
+            "10": "https://x.com/harddeki/status/1995155879641919843?s=46",
+            "11": "https://x.com/harddeki/status/2021947603848769806?s=46",
+            "12": "https://x.com/harddeki/status/2016965710165967017?s=46",
+            "13": "https://x.com/Pavlin4ikM/status/2041064285745401911?s=20",
+            "14": "https://x.com/The_MasonX/status/2041607036639596868",
+            "15": "https://x.com/Ckdah164630/status/2041478736777011214?s=20",
+            "16": "https://x.com/Crypto_Maryy/status/2039048279162273981",
+            "17": "https://x.com/i/status/2041205035691131008",
+            "18": "https://x.com/MinerCore2/status/2041158367100457147?s=20",
+            "19": "https://x.com/i/status/2032863275289886777",
+            "20": "https://x.com/The_MasonX/status/2041098992247779471",
+            "21": "https://x.com/i/status/2041093625812033892",
+            "22": "https://x.com/i/status/2041072579356627314",
+            "23": "https://x.com/The_MasonX/status/2039419866176995676",
+            "24": "https://x.com/nofelonyx/status/2008885390036303931",
+            "25": "https://x.com/0xmarchesss/status/1983277329414758856",
+            "26": "https://x.com/0xmarchesss/status/1983653785563230451",
+            "27": "https://x.com/0xmarchesss/status/1985695631050936475",
+            "28": "https://x.com/badjonone/status/1979130944456933482",
+            "29": "https://x.com/badjonone/status/1982147414975787137",
+            "30": "https://x.com/badjonone/status/1983557948459929830",
+            "31": "https://x.com/badjonone/status/1985338595398328647",
+            "32": "https://x.com/lololohat55362/status/1979271493168070782?s=46",
+            "33": "https://x.com/lololohat55362/status/1982535665746395584?s=46",
+            "34": "https://x.com/lololohat55362/status/1982838919856030088?s=46",
+            "35": "https://x.com/lololohat55362/status/1983073239825072551?s=46",
+            "36": "https://x.com/lololohat55362/status/1983441282791006504?s=46",
+            "37": "https://x.com/anna000_bel/status/1982884584951034152",
+            "38": "https://x.com/anna000_bel/status/1983644620224655581",
+            "39": "https://x.com/anna000_bel/status/1984259617933996275",
+            "40": "https://x.com/0xflorenc/status/2041490833069756785",
+            "41": "https://x.com/0xflorenc/status/2040355651197526314",
+            "42": "https://x.com/0xflorenc/status/2041870265437520272",
+            "43": "https://x.com/i/status/2037394144394719394",
+            "44": "https://x.com/i/status/2020083262945915317",
+            "45": "https://x.com/i/status/2022393587489739140",
+            "46": "https://x.com/TimYifyisopse/status/2040461791818403925/photo/1",
+            "47": "https://x.com/minorilovesyou_/status/2041839754061177241",
+            "48": "https://x.com/minorilovesyou_/status/2038989790461194704",
+            "49": "https://x.com/minorilovesyou_/status/2033970889306341397",
+            "50": "https://x.com/minorilovesyou_/status/2032179964481868226",
+            "51": "https://x.com/i/status/2013421847921205637",
+            "52": "https://x.com/i/status/2014142696731103575",
+            "53": "https://x.com/i/status/2014956547273851305",
+            "54": "https://x.com/ZaYaC011/status/2041242782673629307",
+            "55": "https://x.com/ZaYaC011/status/1983643067635921113",
+            "56": "https://x.com/nofelonyx/status/2017929075508064334",
+            "57": "https://x.com/Alina_Malina999/status/2034982511336436050?s=20",
+            "58": "https://x.com/Alina_Malina999/status/2037556631953674566?s=20",
+            "59": "https://x.com/Alina_Malina999/status/2037237491023908930?s=20",
+            "60": "https://x.com/Alina_Malina999/status/2033939332482957357?s=20",
+            "61": "https://x.com/Vikki_arts/status/2041463602196914357?s=20",
+            "62": "https://x.com/Vikki_arts/status/2039303938197856366?s=20",
+            "63": "https://x.com/Vikki_arts/status/2037496673241379099?s=20",
+            "64": "https://x.com/Sadnoboy616/status/2038519491206795707",
+            "65": "https://x.com/Sadnoboy616/status/2036109465632514496",
+            "66": "https://x.com/Sadnoboy616/status/2034634648718897621",
+            "67": "https://x.com/Sadnoboy616/status/2033455906743091361",
+            "68": "https://x.com/nftsamuraii/status/2036171839722938595?s=20",
+            "69": "https://x.com/nftsamuraii/status/2036796256651980849?s=20",
+            "70": "https://x.com/nftsamuraii/status/2035350408533619029?s=20",
+            "71": "https://x.com/CoortezzEth/status/2037115718999957980?s=20",
+            "72": "https://x.com/Mineveverexist1/status/2041129654988288230?s=20",
+            "73": "https://x.com/harddeki/status/2011869186952139039?s=46",
+            "74": "https://x.com/harddeki/status/2009606177055969355?s=46",
+            "75": "https://x.com/harddeki/status/1990423642438557894?s=46",
+            "76": "https://x.com/harddeki/status/2018409531550695475?s=46",
+            "77": "https://x.com/pavlin4ikm/status/2036757756930056245?s=46",
+            "78": "https://x.com/pavlin4ikm/status/2034557673060827571?s=46",
+            "79": "https://x.com/u7niversal/status/2029634755801616728",
+            "80": "https://x.com/u7niversal/status/2029262644234879241",
+            "81": "https://x.com/i/status/2028798279925084629",
+            "82": "https://x.com/i/status/2025906338321305716",
+            "83": "https://x.com/lee07890/status/2040699941442494892",
+            "84": "https://x.com/Totoro_179/status/2022053907166605547?s=20",
+            "85": "https://x.com/Archiinweb3/status/2040396085449883965",
+            "86": "https://x.com/momotavrrr/status/2014624907011719525",
+            "87": "https://x.com/momotavrrr/status/2003819829300752764",
+            "88": "https://x.com/ahsdjkzxc89959/status/2039298442975969706",
+        };
+
+        for (let i = 1; i <= 96; i++) {
+            const item = document.createElement('div');
+            item.className = 'gallery-item';
+            if (twitterLinks[i]) item.classList.add('has-link');
+
+            const img = document.createElement('img');
+            img.src = `${i}.jpg`; 
+            img.loading = "lazy";
+            img.onerror = () => item.remove();
+            
+            item.onclick = () => {
+                const link = twitterLinks[i];
+                if (link) { window.open(link, '_blank'); } 
+                else { lightboxImg.src = img.src; lightbox.style.display = 'flex'; }
+            };
+            
+            item.appendChild(img);
+            gallery.appendChild(item);
+        }
+    </script>
+</body>
+</html>
